@@ -16,8 +16,6 @@ const int LINES[8][3] = {
     {0, 4, 8}, {2, 4, 6}
 };
 
-// ---------- NumbersBoard ----------
-
 NumbersBoard::NumbersBoard() : bgf::Board<int>(3, 3, BLANK) {}
 
 bool NumbersBoard::is_used(int number) const {
@@ -103,8 +101,6 @@ vector<bgf::Move<int>> NumbersBoard::get_valid_moves(int player) const {
     return moves;
 }
 
-// ---------- NumbersMinimaxPlayer ----------
-
 NumbersMinimaxPlayer::NumbersMinimaxPlayer(string name, int player_id)
     : bgf::Player<int>(name, player_id, bgf::PlayerType::AI) {}
 
@@ -164,8 +160,6 @@ optional<bgf::Move<int>> NumbersMinimaxPlayer::choose_move() {
     }
     return best_move;
 }
-
-// ---------- NumbersConsoleUI ----------
 
 NumbersConsoleUI::NumbersConsoleUI() : bgf::ConsoleUI<int>(3) {}
 
