@@ -1,11 +1,11 @@
-cmake_minimum_required(VERSION 4.1)
-project(Games)
+cmake_minimum_required(VERSION 3.20)
+project(A3_Board_Games)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 
-add_executable(Games main.cpp
+add_executable(A3_Board_Games
+        main.cpp
+        Memory_Game.cpp
         NumericalBoard.cpp
         NumericalConsoleUI.cpp
-        NumericalBoard.h
-        NumericalConsoleUI.h
-        BoardGame_Framework.h)
+)
