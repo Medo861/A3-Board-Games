@@ -5,6 +5,9 @@
 #include "Memory_Game.h"
 #include "NumericalBoard.h"
 #include "NumericalConsoleUI.h"
+#include "Misere_Game.h"
+#include "Diamond_Game.h"
+#include "Infinity_Game.h"
 
 int main() {
     int choice;
@@ -14,6 +17,9 @@ int main() {
                   << "====================================\n"
                   << "1. Numerical Tic-Tac-Toe (Game 9)\n"
                   << "2. Memory Tic-Tac-Toe (Game 13)\n"
+                  << "3. Misere Tic-Tac-Toe (Game 5)\n"
+                  << "4. Diamond Tic-Tac-Toe (Game 6)\n"
+                  << "5. Infinity Tic-Tac-Toe (Game 11)\n"
                   << "0. Exit\n"
                   << "Enter your choice: ";
 
@@ -38,6 +44,30 @@ int main() {
             case 2: {
                 auto ui = std::make_shared<MemoryConsoleUI>();
                 auto board = std::make_shared<MemoryBoard>('#');
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 3: {
+                auto ui = std::make_shared<MisereConsoleUI>();
+                auto board = std::make_shared<MisereBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 4: {
+                auto ui = std::make_shared<DiamondConsoleUI>();
+                auto board = std::make_shared<DiamondBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 5: {
+                auto ui = std::make_shared<InfinityConsoleUI>();
+                auto board = std::make_shared<InfinityBoard>();
                 auto players = ui->setup_players();
                 bgf::GameEngine<char> engine(board, players, ui);
                 engine.run();

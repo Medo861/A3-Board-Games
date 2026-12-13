@@ -8,4 +8,10 @@ add_executable(BoardGamesOOP main.cpp
         BoardGame_Framework.h
         NumericalBoard.cpp
         NumericalConsoleUI.cpp
-        NumericalConsoleUI.h)
+        NumericalConsoleUI.h
+        Misere_Game.cpp
+        Misere_Game.h
+        Diamond_Game.cpp
+        Diamond_Game.h
+        Infinity_Game.cpp
+        Infinity_Game.h)
