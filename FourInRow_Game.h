@@ -1,0 +1,27 @@
+#pragma once
+#include "BoardGame_Framework.h"
+#include <vector>
+using namespace std;
+
+class FourInRowBoard : public bgf::Board<char> {
+public:
+    FourInRowBoard();
+
+    bool update_board(const bgf::Move<char>& m) override;
+    bool is_win(const bgf::Player<char>& p) const override;
+    bool is_draw(const bgf::Player<char>& p) const override;
+    vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+    vector<vector<char>> get_display_matrix() const override;
+
+private:
+    int lowest_empty_row(int col) const;
+    bool has_four(char symbol) const;
+
+    char cells[6][7];
+};
+
+class FourInRowConsoleUI : public bgf::ConsoleUI<char> {
+public:
+    optional<bgf::Move<char>> get_human_move(bgf::Player<char>& player) override;
+    void display_board_matrix(const vector<vector<char>>& m) override;
+};
