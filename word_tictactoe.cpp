@@ -17,8 +17,6 @@ struct Position {
     int row;
     int col;
 };
-
-// ---------- Dictionary ----------
 class Dictionary {
 public:
     explicit Dictionary(const std::string& path) {
@@ -43,7 +41,6 @@ private:
     std::unordered_set<std::string> words_;
 };
 
-// ---------- Board ----------
 class Board {
 public:
     static constexpr int SIZE = 3;
@@ -66,24 +63,22 @@ private:
     std::array<char, SIZE * SIZE> cells_{};
 };
 
-// ---------- The 8 lines (reading direction: left->right, top->bottom) ----------
 using Line = std::array<Position, 3>;
 
 const std::array<Line, 8>& all_lines() {
     static const std::array<Line, 8> lines = {{
-        {{{0,0}, {0,1}, {0,2}}},   // row 1
-        {{{1,0}, {1,1}, {1,2}}},   // row 2
-        {{{2,0}, {2,1}, {2,2}}},   // row 3
-        {{{0,0}, {1,0}, {2,0}}},   // column 1
-        {{{0,1}, {1,1}, {2,1}}},   // column 2
-        {{{0,2}, {1,2}, {2,2}}},   // column 3
-        {{{0,0}, {1,1}, {2,2}}},   // main diagonal: top-left -> bottom-right
-        {{{0,2}, {1,1}, {2,0}}},   // anti diagonal: top-right -> bottom-left
+        {{{0,0}, {0,1}, {0,2}}},   
+        {{{1,0}, {1,1}, {1,2}}},   
+        {{{2,0}, {2,1}, {2,2}}},   
+        {{{0,0}, {1,0}, {2,0}}},   
+        {{{0,1}, {1,1}, {2,1}}},   
+        {{{0,2}, {1,2}, {2,2}}},    
+        {{{0,0}, {1,1}, {2,2}}},   
+        {{{0,2}, {1,1}, {2,0}}},   
     }};
     return lines;
 }
 
-// ---------- GameEngine (no console code here) ----------
 class GameEngine {
 public:
     explicit GameEngine(const Dictionary& dict) : dict_(dict) {}
@@ -99,8 +94,6 @@ public:
         letter = static_cast<char>(std::toupper(static_cast<unsigned char>(letter)));
         board_.set(p, letter);
 
-        // Only lines passing through the new cell are checked, so the win
-        // is counted only if the word was formed by the current move.
         std::string word = find_word_through(p);
         if (!word.empty()) {
             status_ = GameStatus::Won;
@@ -144,7 +137,6 @@ private:
     std::string winning_word_;
 };
 
-// ---------- ConsoleUI ----------
 class ConsoleUI {
 public:
     void run(GameEngine& engine) {
@@ -198,7 +190,6 @@ private:
     }
 };
 
-// ---------- main ----------
 int main(int argc, char* argv[]) {
     const std::string dict_path = (argc > 1) ? argv[1] : "dic.txt";
     try {
