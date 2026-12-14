@@ -10,7 +10,6 @@
 using namespace std;
 using Move = pair<int, int>;
 
-// ================= Generic Board<T> =================
 template <typename T>
 class Board {
 public:
@@ -40,7 +39,6 @@ protected:
     vector<vector<T>> grid_;
 };
 
-// ================= 5x5 XO Board =================
 class XO5Board : public Board<char> {
 public:
     static constexpr int N = 5;
@@ -67,10 +65,8 @@ public:
         return moves;
     }
 
-    // Game ends when exactly one empty cell is left (24 moves in total).
     bool is_over() const { return empty_count() == 1; }
 
-    // Number of 3-in-a-row lines (sliding windows) owned by p.
     int count_lines(char p) const {
         int cnt = 0;
         for_each_window([&](const Move* cells) {
@@ -82,7 +78,6 @@ public:
         return cnt;
     }
 
-    // Final result (only meaningful when the game is over).
     bool is_win(char p) const {
         return is_over() && count_lines(p) > count_lines(other(p));
     }
@@ -91,7 +86,6 @@ public:
         return is_over() && count_lines('X') == count_lines('O');
     }
 
-    // Heuristic for depth-limited search: completed lines + partial potential.
     int evaluate(char me) const {
         char op = other(me);
         int score = 0;
@@ -111,7 +105,6 @@ public:
     }
 
 private:
-    // Calls f(cells) for every 3-cell window: rows, columns, and both diagonals.
     template <class F>
     void for_each_window(F f) const {
         static const int dr[4] = {0, 1, 1, 1};
@@ -129,7 +122,6 @@ private:
     }
 };
 
-// ================= Players =================
 class Player {
 public:
     Player(char symbol, string name) : sym_(symbol), name_(move(name)) {}
@@ -198,7 +190,6 @@ private:
     int depth_;
 
     int terminal_score(const XO5Board& b) const {
-        // Exact result at game end, scaled so it dominates heuristic scores.
         int diff = b.count_lines(sym_) - b.count_lines(XO5Board::other(sym_));
         return diff * 1000000;
     }
@@ -234,7 +225,6 @@ private:
     }
 };
 
-// ================= Game =================
 void print_board(const XO5Board& b) {
     cout << "    0 1 2 3 4\n";
     for (int r = 0; r < b.rows(); ++r) {
@@ -248,7 +238,7 @@ void print_board(const XO5Board& b) {
 
 void play_game(Player& x, Player& o) {
     XO5Board board;
-    int turn = 0; // X starts
+    int turn = 0; 
 
     while (!board.is_over()) {
         Player& p = (turn == 0) ? x : o;
