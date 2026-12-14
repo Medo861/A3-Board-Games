@@ -1,16 +1,3 @@
-// 4x4 Tic-Tac-Toe (movement variant)
-// Build: g++ -std=c++17 -O2 -Wall -Wextra -o ttt4x4 ttt4x4.cpp
-//
-// Rules chosen (documented in the report):
-//  - Starting layout: row 0 = O X O X, row 3 = X O X O, rows 1-2 empty.
-//  - X moves first.
-//  - Each turn: move one of your pieces to an adjacent empty cell
-//    (up, down, left, right). No diagonal moves, no jumping.
-//  - Win: after your move, if you have 3 in a row, column or diagonal you win.
-//    Only the player who just moved is checked.
-//  - No legal move: the turn passes. If neither side can move, it's a draw.
-//  - Endless play: the game is a draw once MAX_PLIES total moves are made.
-
 #include <algorithm>
 #include <array>
 #include <cstddef>
@@ -19,13 +6,13 @@
 #include <optional>
 #include <vector>
 
-constexpr int N = 4;            // board size (N x N)
-constexpr int WIN_LEN = 3;      // cells needed in a line to win
+constexpr int N = 4;            
+constexpr int WIN_LEN = 3;      
 constexpr char EMPTY = '.';
 constexpr char X = 'X';
 constexpr char O = 'O';
-constexpr int MAX_PLIES = 100;  // total moves (both sides) before a draw
-constexpr int AI_DEPTH = 5;     // minimax search depth in plies
+constexpr int MAX_PLIES = 100; 
+constexpr int AI_DEPTH = 5;    
 constexpr int WIN_SCORE = 1000000;
 constexpr int INF = 1000000000;
 
@@ -37,8 +24,6 @@ struct Pos {
     bool in_bounds() const { return r >= 0 && r < N && c >= 0 && c < N; }
 };
 
-// A move slides one of your pieces to an adjacent empty cell.
-// The origin is the cell it left, so update_board() can free it.
 template <typename T>
 class Move {
 public:
@@ -48,7 +33,7 @@ public:
     T symbol() const { return symbol_; }
     Pos get_destination() const { return dest_; }
     bool has_origin() const { return origin_.has_value(); }
-    Pos get_origin() const { return *origin_; }  // check has_origin() first
+    Pos get_origin() const { return *origin_; } 
 
 private:
     T symbol_;
@@ -57,9 +42,6 @@ private:
 };
 
 using Window = std::array<Pos, WIN_LEN>;
-
-// All 3-cell lines on the board: rows, columns and both diagonals.
-// For 4x4 that is 8 + 8 + 4 + 4 = 24 windows.
 const std::vector<Window>& windows() {
     static const std::vector<Window> all = [] {
         const int dr[] = {0, 1, 1, 1};
@@ -85,7 +67,7 @@ class Board {
 public:
     Board() {
         for (auto& row : grid_) row.fill(EMPTY);
-        grid_[0] = {O, X, O, X};  // starting layout
+        grid_[0] = {O, X, O, X}; 
         grid_[3] = {X, O, X, O};
     }
 
@@ -98,14 +80,11 @@ public:
                 if (grid_[r][c] == s) out.push_back(Pos{r, c});
         return out;
     }
-
-    // Empties the origin cell and fills the destination cell.
     void update_board(const Move<char>& m) {
         if (m.has_origin()) set(m.get_origin(), EMPTY);
         set(m.get_destination(), m.symbol());
     }
 
-    // Reverts update_board(). Used by minimax instead of copying the board.
     void undo_move(const Move<char>& m) {
         set(m.get_destination(), EMPTY);
         if (m.has_origin()) set(m.get_origin(), m.symbol());
@@ -113,7 +92,6 @@ public:
 
     Board clone() const { return *this; }
 
-    // Every legal move for s: each of its pieces to each adjacent empty cell.
     std::vector<Move<char>> get_valid_moves(char s) const {
         static const int dr[] = {-1, 1, 0, 0};
         static const int dc[] = {0, 0, -1, 1};
@@ -134,8 +112,7 @@ public:
         return false;
     }
 
-    // Heuristic for the search: lines that only `me` can still complete
-    // count for me, lines that only `opp` can complete count against me.
+
     int evaluate(char me, char opp) const {
         static const int weight[WIN_LEN + 1] = {0, 1, 10, 100};
         int score = 0;
@@ -169,17 +146,15 @@ private:
     std::array<std::array<char, N>, N> grid_{};
 };
 
-// Scores the position from `me`'s point of view. `turn` is the side to move.
 int minimax(Board& b, char me, char turn, int depth, int plies, int alpha, int beta) {
     const char other = opponent(turn);
-    if (b.is_win(me)) return WIN_SCORE + depth;   // sooner wins score higher
+    if (b.is_win(me)) return WIN_SCORE + depth;   
     if (b.is_win(other)) return -WIN_SCORE - depth;
     if (plies >= MAX_PLIES) return 0;
     if (depth == 0) return b.evaluate(me, opponent(me));
 
     auto moves = b.get_valid_moves(turn);
     if (moves.empty()) {
-        // No legal move: pass. If the other side is stuck too, it's a draw.
         if (b.get_valid_moves(other).empty()) return 0;
         return minimax(b, me, other, depth - 1, plies, alpha, beta);
     }
@@ -283,7 +258,6 @@ int main() {
         board.update_board(chosen);
         ++plies;
 
-        // Only the player who just moved can win on this move.
         if (board.is_win(turn)) {
             board.print();
             std::cout << turn << " wins!\n";
