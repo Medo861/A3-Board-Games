@@ -8,18 +8,30 @@
 #include "Misere_Game.h"
 #include "Diamond_Game.h"
 #include "Infinity_Game.h"
+#include "4x4tictactoe.h"
+#include "5x5tictactoe.h"
+#include "FourInRow_Game.h"
+#include "Pyramid_Game.h"
+#include "SUS_Game.h"
+#include "word_tictactoe.h"
 
 int main() {
     int choice;
     while (true) {
-        std::cout << "\n====================================\n"
-                  << "      Tic Tac Toe Games     \n"
-                  << "====================================\n"
+        std::cout << "\n========================================\n"
+                  << "            FCAI Board Games            \n"
+                  << "========================================\n"
                   << "1. Numerical Tic-Tac-Toe (Game 9)\n"
                   << "2. Memory Tic-Tac-Toe (Game 13)\n"
                   << "3. Misere Tic-Tac-Toe (Game 5)\n"
                   << "4. Diamond Tic-Tac-Toe (Game 6)\n"
                   << "5. Infinity Tic-Tac-Toe (Game 11)\n"
+                  << "6. 4x4 Tic-Tac-Toe\n"
+                  << "7. 5x5 Tic-Tac-Toe\n"
+                  << "8. Four-in-a-Row\n"
+                  << "9. Pyramid Tic-Tac-Toe\n"
+                  << "10. SUS Game\n"
+                  << "11. Word Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Enter your choice: ";
 
@@ -68,6 +80,54 @@ int main() {
             case 5: {
                 auto ui = std::make_shared<InfinityConsoleUI>();
                 auto board = std::make_shared<InfinityBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 6: {
+                auto ui = std::make_shared<FourByFourConsoleUI>();
+                auto board = std::make_shared<FourByFourBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 7: {
+                auto ui = std::make_shared<XO5ConsoleUI>();
+                auto board = std::make_shared<XO5Board>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 8: {
+                auto ui = std::make_shared<FourInRowConsoleUI>();
+                auto board = std::make_shared<FourInRowBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 9: {
+                auto ui = std::make_shared<PyramidConsoleUI>();
+                auto board = std::make_shared<PyramidBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 10: {
+                auto ui = std::make_shared<SUSConsoleUI>();
+                auto board = std::make_shared<SUSBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> engine(board, players, ui);
+                engine.run();
+                break;
+            }
+            case 11: {
+                auto ui = std::make_shared<WordConsoleUI>();
+                auto board = std::make_shared<WordBoard>();
                 auto players = ui->setup_players();
                 bgf::GameEngine<char> engine(board, players, ui);
                 engine.run();
